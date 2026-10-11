@@ -73,7 +73,7 @@ function Navbar({ onHeart }: { onHeart: () => void }) {
     h(); window.addEventListener("scroll", h);
     return () => window.removeEventListener("scroll", h);
   }, []);
-  const links = [["Shop", "shop"], ["Style Guide", "style"], ["Our Story", "story"]];
+  const links: [string, string][] = [["Shop", "shop"], ["Style Guide", "style"], ["Our Story", "story"]];
   const go = (id: string) => { setMenu(false); scrollTo(id); };
   const heart = (
     <button onClick={onHeart} aria-label="Open wishlist" className="relative p-2">
@@ -183,7 +183,7 @@ function Card({ p, onOpen }: { p: Product; onOpen: () => void }) {
 function QuickView({ product: p, onClose }: { product: Product; onClose: () => void }) {
   const { has, toggle, showToast } = useWishlist();
   const [size, setSize] = useState("M");
-  const [color, setColor] = useState(p.colors[0].name);
+  const [color, setColor] = useState(p.colors[0]?.name ?? "");
   useEscape(true, onClose);
   const saved = has(p.id);
   return (
