@@ -7,7 +7,7 @@ export function FadeUp({ children, className = "", delay = 0 }: { children: Reac
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setShown(true); io.disconnect(); }
+      if (e?.isIntersecting) { setShown(true); io.disconnect(); }
     }, { threshold: 0.12 });
     io.observe(el);
     return () => io.disconnect();
